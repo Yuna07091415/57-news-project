@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Document</title> 
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"> 
+</head> 
+<body> 
+    <!-- products.html --> 
+<div class="product-container"> 
+    <div class="product-grid"> 
+        {% for product in products %} 
+        <div class="product-card"> 
+            <div class="card-glass"> 
+                <div class="image-wrapper"> 
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}"> 
+                </div> 
+                <div class="card-content"> 
+                    <h3 class="product-title"><a href="{% url 'p_detail' product.id %}">{{ product.name }} </a></h3> 
+                    <div class="price-tag">{{ product.price }} som</div> 
+                    <button class="buy-btn">Sotib olish</button> 
+                </div> 
+            </div> 
+        </div> 
+        {% endfor %} 
+    </div> 
+</div> 
+
+<script src="{% static 'js/main.js'%}"></script> 
+</body> 
+</html> 

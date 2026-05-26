@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"> 
+</head>
+<body>
+        <div class="detail-container">
+        <div class="back-nav">
+            <a href="{% url 'products' %}" class="back-link">← Orqaga qaytish</a>
+        </div>
+        <div class="product-wrapper">
+            <!-- Chap tomon: Rasm -->
+            <div class="product-image-section">
+                <div class="image-glass">
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" id="main-image">
+                </div>
+            </div>
+            <!-- O'ng tomon: Ma'lumotlar -->
+            <div class="product-info-section">
+                <div class="info-card">
+                    <span class="category-badge">Elektronika</span>
+                    <h1 class="product-title">{{ product.name }}</h1>
+                    <p class="product-price">{{ product.price }} som</p>
+                    <div class="description-box">
+                        <h3>Mahsulot haqida</h3>
+                        <p>{{ product.description|linebreaks }}</p>
+                    </div>
+                    <div class="action-section">
+                        <div class="quantity-selector">
+                            <button class="qty-btn" id="minus">-</button>
+                            <input type="number" value="1" id="qty-input" readonly>
+                            <button class="qty-btn" id="plus">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" id="buy-now">
+                            <span class="btn-text">Savatga qo'shish</span>
+                        </button>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <span class="icon">🚚</span>
+                            <p>Bepul yetkazib berish</p>
+                        </div>
+                        <div class="feature-item">
+                            <span class="icon">🛡</span>
+                            <p>1 yil kafolat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script src="{% static 'js/main.js'%}"></script> 
+</body>
+</html> 
